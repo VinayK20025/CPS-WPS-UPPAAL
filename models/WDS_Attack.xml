@@ -198,7 +198,6 @@ chan attack_done;
     </location>
     <location id="attacker_injecting" x="220" y="0">
       <name x="190" y="-30">Injecting</name>
-      <committed/>
     </location>
     <init ref="attacker_armed"/>
     <transition>
