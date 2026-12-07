@@ -1,0 +1,5 @@
+Run ID: 20261207T123535Z
+UPPAAL distribution: uppaal-5.0.0-linux64
+UTC start: Mon Dec  7 12:35:35 UTC 2026
+Git commit: 21e074da54bd1e556970a8e6dd156d6dd734f1f6
+UTC finish: Mon Dec  7 12:35:43 UTC 2026

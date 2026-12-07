@@ -1,0 +1,30 @@
+Options for the verification:
+  Generating no trace
+  Search order is breadth first
+  Using conservative space optimisation
+  Seed is 1796646935
+  State space representation uses minimal constraint systems with future testing
+  Using HashMap + Compress integers for discrete state storage
+[2K
+Verifying formula 1 at queries/Compare_Attack.q:2
+ -- Throughput: 364122 states/sec, Load: 1250 states[K -- Throughput: 297709 states/sec, Load: 1247 states[K[2K -- Aborted.
+[2K
+Verifying formula 2 at queries/Compare_Attack.q:5
+[2K -- Formula is satisfied.
+[2K
+Verifying formula 3 at queries/Compare_Attack.q:8
+[2K -- Formula is satisfied.
+[2K
+Verifying formula 4 at queries/Compare_Attack.q:11
+[2K -- Formula is satisfied.
+[2K
+Verifying formula 5 at queries/Compare_Attack.q:14
+[2K -- Formula is satisfied.
+[2K
+Verifying formula 6 at queries/Compare_Attack.q:17
+[2K -- Formula is NOT satisfied.
+[2K
+Verifying formula 7 at queries/Compare_Attack.q:20
+ -- Throughput: 211040 states/sec, Load: 1517 states[K -- Throughput: 175747 states/sec, Load: 1208 states[K -- Throughput: 213126 states/sec, Load: 1240 states[K[2K -- Aborted.
+models/WDS_Attack.xml:/nta/template[3]/transition[4]/label[2]:1: [error] Assignment of value '101' to variable 'attack_count' is out of range.
+models/WDS_Attack.xml:/nta/template[3]/transition[4]/label[2]:1: [error] Assignment of value '101' to variable 'attack_count' is out of range.
