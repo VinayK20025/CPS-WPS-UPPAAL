@@ -1,0 +1,10 @@
+property_id,property_group,formula,baseline,attack,attack_defended,assumption_aware,notes
+P1,Structural,"A[] tank_level >= 0 && tank_level <= 100",PENDING,PENDING,PENDING,PENDING,Run only after checking tank_level exists and means the same quantity
+P2,Operational,"E<> pump_on",PENDING,PENDING,PENDING,PENDING,Reachability only
+P3,Security,"E<> attack_success",N/A,PENDING,PENDING,PENDING,Attack lifecycle may be absent from baseline
+P4,Security,"E<> (attack_success && pump_on)",N/A,PENDING,PENDING,PENDING,Same-state co-reachability
+P5,Hazard reachability,"E<> tank_overflow",PENDING,PENDING,PENDING,PENDING,Existential hazardous-state reachability
+P6,Safety invariant,"A[] !tank_overflow",PENDING,PENDING,PENDING,PENDING,Complementary to P5 for same model semantics
+P7,Defence,"A[] (control_inhibit imply !pump_on)",N/A,N/A,PENDING,PENDING,Requires inhibit latch
+P8,Recovery,"E<> recovery_complete",N/A,N/A,PENDING,PENDING,Requires recovery monitor
+P9,Operational,"A[] not deadlock",PENDING,PENDING,PENDING,PENDING,Interpret deadlock relative to model design and time progress
