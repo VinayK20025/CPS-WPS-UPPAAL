@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research artifact, please cite the associated manuscript."
+title: "CPS-WPS-UPPAAL: Assumption-Aware Timed-Automata Modeling of Security and Recovery in Cyber-Physical Systems"
+type: software
+authors:
+  - family-names: "AUTHOR-NAME-TO-BE-COMPLETED"
+repository-code: "https://github.com/VinayK20025/CPS-WPS-UPPAAL"
+abstract: "Research artifact for an assumption-aware CPS metamodel, well-formedness rules, timed-automata mapping, composition semantics, and a water distribution system case study."
+license: "MIT"
