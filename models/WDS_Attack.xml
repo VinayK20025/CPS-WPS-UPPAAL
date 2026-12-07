@@ -22,7 +22,7 @@ const int FORGED_LOW_LEVEL = 0;
 
 int[0,100] tank_level = 50;
 int[0,100] sampled_level = 50;
-int[0,100] attack_count = 0;
+int[0,2147483647] attack_count = 0;
 bool pump_on = false;
 bool attack_success = false;
 bool tank_overflow = false;
