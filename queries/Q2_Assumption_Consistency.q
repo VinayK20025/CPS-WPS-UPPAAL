@@ -1,7 +1,5 @@
 // Q2 — Assumption consistency
-// Component assumptions (A_C) and relationship assumptions (A_R) are
-// configuration premises. The following queries check their declared flags;
-// they do not prove that the real deployment satisfies these assumptions.
+
 
 A[] (A_C1_SENSOR_PERIOD && A_C2_LINK_DELAY &&
      A_C3_IDS_CLASSIFICATION && A_C4_THREE_CLEAN_RECOVERY &&

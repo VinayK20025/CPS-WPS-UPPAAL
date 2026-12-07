@@ -1,0 +1,19 @@
+Options for the verification:
+  Generating no trace
+  Search order is breadth first
+  Using conservative space optimisation
+  Seed is 1796642572
+  State space representation uses minimal constraint systems with future testing
+  Using HashMap + Compress integers for discrete state storage
+models/WDS_Baseline.xml::6: [error] Unknown identifier: A_C1_SENSOR_PERIOD.
+models/WDS_Baseline.xml::6: [error] Unknown identifier: A_C2_LINK_DELAY.
+models/WDS_Baseline.xml::6: [error] syntax error: unexpected '\n', expecting T_AF.
+models/WDS_Baseline.xml::10: [error] Unknown identifier: A_R1_SENSOR_LINK_HANDSHAKE.
+models/WDS_Baseline.xml::10: [error] Unknown identifier: A_R2_LINK_IDS_ORDER.
+models/WDS_Baseline.xml::10: [error] syntax error: unexpected '\n', expecting T_AF.
+models/WDS_Baseline.xml::14: [error] Unknown identifier: A_C4_THREE_CLEAN_RECOVERY.
+models/WDS_Baseline.xml::14: [error] Unknown identifier: REQUIRED_CLEAN_SAMPLES.
+models/WDS_Baseline.xml::15: [error] Unknown identifier: A_C5_PUMP_INTERLOCK.
+models/WDS_Baseline.xml::15: [error] Unknown identifier: control_inhibit.
+models/WDS_Baseline.xml::16: [error] Unknown identifier: A_R5_MONITOR_PUMP_OFF_HANDSHAKE.
+models/WDS_Baseline.xml::16: [error] Unknown identifier: control_inhibit.
