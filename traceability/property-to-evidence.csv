@@ -1,0 +1,7 @@
+property_id,requirement,query_file,model_file,assumptions,model_sha256,query_sha256,uppaal_version,run_timestamp,outcome,evidence_path
+Q-SAFE-01,Inhibition prevents pump activation,,,,,,,,,not-checked,
+Q-SAFE-02,Inhibition prevents pending pump-on command execution,,,,,,,,,not-checked,
+Q-REC-01,Recovery completion is reachable under qualifying environment behaviour,,,,,,,,,not-checked,
+Q-REC-02,Recovery completion follows three consecutive qualifying observations,,,,,,,,,not-checked,
+Q-LIVE-01,No unintended deadlock under declared assumptions,,,,,,,,,not-checked,
+Q-TIME-01,Declared timing constraints are respected,,,,,,,,,not-checked,

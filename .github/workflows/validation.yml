@@ -1,0 +1,21 @@
+name: Repository validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate model artifact hygiene
+        run: python scripts/validate_models.py
+      - name: Validate metamodel data hygiene
+        run: python scripts/validate_metamodel.py
+      - name: Run unit tests
+        run: python -m unittest discover -s tests

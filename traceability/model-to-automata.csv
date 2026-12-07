@@ -1,0 +1,8 @@
+source_id,source_kind,target_id,target_kind,mapping_class,rationale,status,model_version
+C-TANK-01,component,Tank,template,direct,Physical-process abstraction,planned,unassigned
+C-SENSOR-01,component,Sensor,template,direct,Observation source,planned,unassigned
+C-PLC-01,component,PLC,template,direct,Control logic,planned,unassigned
+C-PUMP-01,component,Pump,template,direct,Actuator model,planned,unassigned
+R-SENSOR-PLC-01,relationship,SensorToPLC,channel-or-template,shared-state/synchronization,Communication semantics,planned,unassigned
+A-R-LINK-01,relationship-assumption,LinkMonitor,monitor,monitor-based,Check relationship constraints,planned,unassigned
+A-C-SENSOR-01,component-assumption,Sensor,guard-or-monitor,to-be-selected,Enforce or observe sensor premise,planned,unassigned

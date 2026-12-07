@@ -1,0 +1,6 @@
+assumption_id,scope_kind,scope_target,predicate_or_statement,rationale,source,status,formalized
+A-C-SENSOR-01,component,Sensor,Sensor observations are associated with a defined sampling process,Required to interpret freshness,To be specified,planned,false
+A-R-LINK-01,relationship,SensorToPLC,Communication behaviour has an explicitly bounded or abstracted delivery model,Required to interpret delay and loss,To be specified,planned,false
+A-C-PLC-01,component,PLC,Control inhibition is enforced for every pump-on command path,Required for safety obligation,To be specified,planned,false
+A-C-IDS-01,component,IDS,Observation values are assigned before sample notification,Required for recovery-monitor ordering,To be specified,planned,false
+A-C-PUMP-01,component,Pump,Pump state changes only through modeled command/physical transitions,Required to relate command and state,To be specified,planned,false
