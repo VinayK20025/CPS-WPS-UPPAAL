@@ -1,0 +1,25 @@
+model_id,model_file,query_id,property_group,applicability,variant_id,reason
+baseline,models/WDS_Baseline.xml,Q1,Structural and operational,DIRECT,Q1/B,Nominal plant bounds and pump reachability
+baseline,models/WDS_Baseline.xml,Q2,Assumption consistency,NOT_APPLICABLE,,No explicit assumption register
+baseline,models/WDS_Baseline.xml,Q3,Security behaviour,NOT_APPLICABLE,,No attacker model
+baseline,models/WDS_Baseline.xml,Q4,Control inhibition,NOT_APPLICABLE,,No control inhibit state
+baseline,models/WDS_Baseline.xml,Q5,Recovery qualification,NOT_APPLICABLE,,No recovery monitor
+baseline,models/WDS_Baseline.xml,Q6,Temporal properties,DIRECT,Q6/B,Current state-bound and pump-state formulas
+attack,models/WDS_Attack.xml,Q1,Structural and operational,DIRECT,Q1/A,Nominal plant bounds and pump reachability
+attack,models/WDS_Attack.xml,Q2,Assumption consistency,NOT_APPLICABLE,,No explicit assumption register
+attack,models/WDS_Attack.xml,Q3,Security behaviour,DIRECT,Q3/A,Attack and overflow reachability
+attack,models/WDS_Attack.xml,Q4,Control inhibition,NOT_APPLICABLE,,No control inhibit state
+attack,models/WDS_Attack.xml,Q5,Recovery qualification,NOT_APPLICABLE,,No recovery monitor
+attack,models/WDS_Attack.xml,Q6,Temporal properties,ADAPTED,Q6/A,Attack and overflow reachability
+defended,models/WDS_Attack_with_Defended_Recovery.xml,Q1,Structural and operational,ADAPTED,Q1/D,Adds inhibit-state safety to plant bounds
+defended,models/WDS_Attack_with_Defended_Recovery.xml,Q2,Assumption consistency,NOT_APPLICABLE,,No explicit assumption register
+defended,models/WDS_Attack_with_Defended_Recovery.xml,Q3,Security behaviour,ADAPTED,Q3/D,Attack and defence interaction reachability
+defended,models/WDS_Attack_with_Defended_Recovery.xml,Q4,Control inhibition,DIRECT,Q4/D,Inhibit and pump-state properties
+defended,models/WDS_Attack_with_Defended_Recovery.xml,Q5,Recovery qualification,DIRECT,Q5/D,Recovery counter and completion properties
+defended,models/WDS_Attack_with_Defended_Recovery.xml,Q6,Temporal properties,ADAPTED,Q6/D,Attack/inhibit and recovery milestone reachability
+assumption_aware,models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml,Q1,Structural and operational,ADAPTED,Q1/AA,Adds inhibit-state safety to plant bounds
+assumption_aware,models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml,Q2,Assumption consistency,DIRECT,Q2/AA,Explicit component and relationship assumption flags
+assumption_aware,models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml,Q3,Security behaviour,ADAPTED,Q3/AA,Attack and defence interaction reachability
+assumption_aware,models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml,Q4,Control inhibition,DIRECT,Q4/AA,Inhibit and pump-state properties
+assumption_aware,models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml,Q5,Recovery qualification,DIRECT,Q5/AA,Recovery counter and completion properties
+assumption_aware,models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml,Q6,Temporal properties,ADAPTED,Q6/AA,Attack/inhibit and recovery milestone reachability
