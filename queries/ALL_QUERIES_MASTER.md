@@ -147,7 +147,10 @@ Model: `models/WDS_Attack_with_Defended_Recovery_AssumptionAware.xml`
 A[] (control_inhibit imply !pump_on)
 A[] (pump_on imply !control_inhibit)
 E<> control_inhibit
+E<> (control_inhibit && pump_on)
 ```
+
+The final formula is a negative reachability check: it should be NOT SATISFIED while the pump-interlock assumption is enabled. If `A_C5_PUMP_INTERLOCK` is deliberately disabled, the formula is intended to expose the resulting unsafe behaviour.
 
 ---
 
