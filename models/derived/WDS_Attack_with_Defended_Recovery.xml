@@ -218,12 +218,13 @@ chan force_pump_off;
       <target ref="recovery_latch"/>
       <label kind="guard" x="80" y="-130">sample_injected || !sample_fresh</label>
       <label kind="synchronisation" x="80" y="-110">ids_sample?</label>
-      <label kind="assignment" x="80" y="-90">clean_count = 0, control_inhibit = true, recovery_complete = false</label>
+      <label kind="assignment" x="80" y="-90">clean_count = 0, recovery_complete = false</label>
     </transition>
     <transition>
       <source ref="recovery_latch"/>
       <target ref="recovery_wait"/>
       <label kind="synchronisation" x="300" y="-160">force_pump_off!</label>
+      <label kind="assignment" x="300" y="-140">control_inhibit = true</label>
     </transition>
     <transition>
       <source ref="recovery_wait"/>
