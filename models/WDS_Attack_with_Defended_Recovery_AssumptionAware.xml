@@ -37,11 +37,18 @@
 // A_R4 IDS--PLC: sample is forwarded only after the IDS/monitor handshake.
 // A_R5 RecoveryMonitor--Pump: force_pump_off synchronously turns the pump off.
 //
-// The A_C/A_R flags below are explicit assumption-register entries. Their
-// operational meaning is implemented by the corresponding invariants,
-// guards, assignments, and synchronization structure, not by the flags alone.
-// This model assumes these premises; it does not prove the real system satisfies
-// them. In particular, A_C3 abstracts away IDS false positives/false negatives.
+// The A_C/A_R flags below are executable configuration assumptions. They are
+// referenced by guards, invariants, assignments, and synchronization steps.
+// Setting a flag false either relaxes the corresponding constraint (A_C2, A_C3,
+// A_C5) or disables the assumed interaction (the relevant A_R handshake), so
+// assumption sensitivity can be explored by changing one flag at a time.
+// This model does not prove that a deployment satisfies these premises. A_C3
+// remains an idealized classifier: when enabled, the IDS detects every injected
+// marker; false positives/negatives and adversarial evasion are not modelled.
+// UPPAAL channels are synchronous rendezvous, not buffered command queues. Thus
+// this abstraction has no queued pump-on command; a pump-on request and actuator
+// acceptance occur atomically. The inhibit interlock is checked at both PLC and
+// Pump endpoints.
 
 const int LOW_WATER = 30;
 const int HIGH_WATER = 80;
@@ -71,7 +78,8 @@ int[0,100] sampled_level = 50;
 int[0,3] clean_count = 0;
 
 bool pump_on = false;
-bool sample_injected = false;
+bool sample_injected = false;       // marker supplied by the communication link
+bool ids_detected_injection = false; // IDS classification consumed by RecoveryMonitor
 bool sample_fresh = true;
 bool attack_success = false;
 bool tank_overflow = false;
@@ -134,7 +142,7 @@ chan force_pump_off;
     <transition>
       <source ref="sensor_sampling"/>
       <target ref="sensor_sampling"/>
-      <label kind="guard" x="40" y="-70">sampleClock &gt;= SAMPLE_PERIOD</label>
+      <label kind="guard" x="40" y="-70">sampleClock &gt;= SAMPLE_PERIOD &amp;&amp; A_C1_SENSOR_PERIOD</label>
       <label kind="synchronisation" x="40" y="-50">sensor_sample!</label>
       <label kind="assignment" x="40" y="-30">sampled_level = tank_level, sampleClock = 0</label>
     </transition>
@@ -148,7 +156,7 @@ chan force_pump_off;
     </location>
     <location id="link_transit" x="220" y="0">
       <name x="190" y="-30">InTransit</name>
-      <label kind="invariant" x="180" y="25">linkClock &lt;= LINK_MAX_DELAY</label>
+      <label kind="invariant" x="180" y="25">!A_C2_LINK_DELAY || linkClock &lt;= LINK_MAX_DELAY</label>
     </location>
     <location id="link_forged" x="440" y="-100">
       <name x="410" y="-130">ForgedSample</name>
@@ -170,19 +178,20 @@ chan force_pump_off;
     <transition>
       <source ref="link_idle"/>
       <target ref="link_transit"/>
+      <label kind="guard" x="55" y="-65">A_R1_SENSOR_LINK_HANDSHAKE</label>
       <label kind="synchronisation" x="55" y="-45">sensor_sample?</label>
       <label kind="assignment" x="55" y="-25">linkClock = 0</label>
     </transition>
     <transition>
       <source ref="link_transit"/>
       <target ref="link_clean"/>
-      <label kind="guard" x="260" y="90">linkClock &lt;= LINK_MAX_DELAY</label>
+      <label kind="guard" x="260" y="90">(!A_C2_LINK_DELAY || linkClock &lt;= LINK_MAX_DELAY) &amp;&amp; A_R2_LINK_IDS_ORDER</label>
       <label kind="assignment" x="260" y="110">sample_injected = false, sample_fresh = true</label>
     </transition>
     <transition>
       <source ref="link_transit"/>
       <target ref="link_forged"/>
-      <label kind="guard" x="260" y="-100">linkClock &lt;= LINK_MAX_DELAY</label>
+      <label kind="guard" x="260" y="-100">(!A_C2_LINK_DELAY || linkClock &lt;= LINK_MAX_DELAY) &amp;&amp; A_R2_LINK_IDS_ORDER</label>
       <label kind="synchronisation" x="260" y="-80">attack!</label>
       <label kind="assignment" x="260" y="-60">sampled_level = FORGED_LOW_LEVEL, sample_injected = true, sample_fresh = true, attack_success = true</label>
     </transition>
@@ -229,11 +238,14 @@ chan force_pump_off;
     <transition>
       <source ref="ids_classify"/>
       <target ref="ids_forward"/>
+      <label kind="guard" x="270" y="-90">A_R3_IDS_RECOVERY_ORDER</label>
+      <label kind="assignment" x="270" y="-80">ids_detected_injection = A_C3_IDS_CLASSIFICATION &amp;&amp; sample_injected</label>
       <label kind="synchronisation" x="270" y="-70">ids_sample!</label>
     </transition>
     <transition>
       <source ref="ids_forward"/>
       <target ref="ids_wait"/>
+      <label kind="guard" x="300" y="45">A_R4_IDS_PLC_ORDER &amp;&amp; A_C6_PLC_ADMITTED_SAMPLE</label>
       <label kind="synchronisation" x="300" y="65">sample!</label>
     </transition>
   </template>
@@ -255,27 +267,28 @@ chan force_pump_off;
     <transition>
       <source ref="recovery_wait"/>
       <target ref="recovery_latch"/>
-      <label kind="guard" x="80" y="-130">sample_injected || !sample_fresh</label>
+      <label kind="guard" x="80" y="-130">ids_detected_injection || !sample_fresh</label>
       <label kind="synchronisation" x="80" y="-110">ids_sample?</label>
       <label kind="assignment" x="80" y="-90">clean_count = 0, recovery_complete = false</label>
     </transition>
     <transition>
       <source ref="recovery_latch"/>
       <target ref="recovery_wait"/>
+      <label kind="guard" x="300" y="-180">A_R5_MONITOR_PUMP_OFF_HANDSHAKE</label>
       <label kind="synchronisation" x="300" y="-160">force_pump_off!</label>
       <label kind="assignment" x="300" y="-140">control_inhibit = true</label>
     </transition>
     <transition>
       <source ref="recovery_wait"/>
       <target ref="recovery_wait"/>
-      <label kind="guard" x="80" y="70">!sample_injected &amp;&amp; sample_fresh &amp;&amp; clean_count &lt; 2</label>
+      <label kind="guard" x="80" y="70">!ids_detected_injection &amp;&amp; sample_fresh &amp;&amp; clean_count &lt; REQUIRED_CLEAN_SAMPLES - 1 &amp;&amp; A_C4_THREE_CLEAN_RECOVERY</label>
       <label kind="synchronisation" x="80" y="90">ids_sample?</label>
       <label kind="assignment" x="80" y="110">clean_count = clean_count + 1</label>
     </transition>
     <transition>
       <source ref="recovery_wait"/>
       <target ref="recovery_release"/>
-      <label kind="guard" x="80" y="180">!sample_injected &amp;&amp; sample_fresh &amp;&amp; clean_count == 2 &amp;&amp; control_inhibit</label>
+      <label kind="guard" x="80" y="180">!ids_detected_injection &amp;&amp; sample_fresh &amp;&amp; clean_count == REQUIRED_CLEAN_SAMPLES - 1 &amp;&amp; control_inhibit &amp;&amp; A_C4_THREE_CLEAN_RECOVERY</label>
       <label kind="synchronisation" x="80" y="200">ids_sample?</label>
       <label kind="assignment" x="80" y="220">clean_count = 3, control_inhibit = false, recovery_complete = true</label>
     </transition>
@@ -286,13 +299,13 @@ chan force_pump_off;
     <transition>
       <source ref="recovery_wait"/>
       <target ref="recovery_wait"/>
-      <label kind="guard" x="360" y="260">!sample_injected &amp;&amp; sample_fresh &amp;&amp; clean_count == 2 &amp;&amp; !control_inhibit</label>
+      <label kind="guard" x="360" y="260">!ids_detected_injection &amp;&amp; sample_fresh &amp;&amp; clean_count == REQUIRED_CLEAN_SAMPLES - 1 &amp;&amp; !control_inhibit &amp;&amp; A_C4_THREE_CLEAN_RECOVERY</label>
       <label kind="synchronisation" x="360" y="280">ids_sample?</label>
     </transition>
     <transition>
       <source ref="recovery_wait"/>
       <target ref="recovery_wait"/>
-      <label kind="guard" x="360" y="330">!sample_injected &amp;&amp; sample_fresh &amp;&amp; clean_count == REQUIRED_CLEAN_SAMPLES &amp;&amp; !control_inhibit</label>
+      <label kind="guard" x="360" y="330">!ids_detected_injection &amp;&amp; sample_fresh &amp;&amp; clean_count == REQUIRED_CLEAN_SAMPLES &amp;&amp; !control_inhibit &amp;&amp; A_C4_THREE_CLEAN_RECOVERY</label>
       <label kind="synchronisation" x="360" y="350">ids_sample?</label>
     </transition>
   </template>
@@ -315,7 +328,7 @@ chan force_pump_off;
     <transition>
       <source ref="plc_evaluate"/>
       <target ref="plc_waiting"/>
-      <label kind="guard" x="270" y="-120">!control_inhibit &amp;&amp; sampled_level &lt;= LOW_WATER &amp;&amp; !pump_on</label>
+      <label kind="guard" x="270" y="-120">(!control_inhibit || !A_C5_PUMP_INTERLOCK) &amp;&amp; sampled_level &lt;= LOW_WATER &amp;&amp; !pump_on</label>
       <label kind="synchronisation" x="270" y="-100">pump_on_cmd!</label>
     </transition>
     <transition>
@@ -343,7 +356,7 @@ chan force_pump_off;
     <transition>
       <source ref="pump_off"/>
       <target ref="pump_on"/>
-      <label kind="guard" x="55" y="-65">!control_inhibit</label>
+      <label kind="guard" x="55" y="-65">!control_inhibit || !A_C5_PUMP_INTERLOCK</label>
       <label kind="synchronisation" x="55" y="-45">pump_on_cmd?</label>
       <label kind="assignment" x="55" y="-25">pump_on = true</label>
     </transition>
@@ -454,6 +467,10 @@ system Tank, WaterSensor, Network, IntrusionDetection, Recovery, Controller, Act
     <query>
       <formula>A[] (recovery_complete imply clean_count == REQUIRED_CLEAN_SAMPLES)</formula>
       <comment>Q-AA-05: Recovery completion is traceable to the configured three-observation qualification threshold.</comment>
+    </query>
+    <query>
+      <formula>E&lt;&gt; (control_inhibit &amp;&amp; pump_on)</formula>
+      <comment>Q-AA-06: Negative reachability check for simultaneous inhibition and pump operation; expected to be unreachable under the enabled pump-interlock assumption.</comment>
     </query>
   </queries>
 </nta>
