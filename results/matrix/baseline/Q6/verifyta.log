@@ -1,0 +1,13 @@
+Options for the verification:
+  Generating no trace
+  Search order is breadth first
+  Using conservative space optimisation
+  Seed is 1796643554
+  State space representation uses minimal constraint systems with future testing
+  Using HashMap + Compress integers for discrete state storage
+[2K
+Verifying formula 1 at /workspaces/CPS-WPS-UPPAAL/results/matrix/queries/baseline/Q6.q:2
+[2K -- Formula is satisfied.
+[2K
+Verifying formula 2 at /workspaces/CPS-WPS-UPPAAL/results/matrix/queries/baseline/Q6.q:3
+[2K -- Formula is satisfied.
