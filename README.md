@@ -10,5 +10,3 @@ Research artifact for *Assumption-Aware Timed-Automata Modeling of Security and 
 5. WDS security response and three-observation recovery qualification scenario.
 
 This is a research scaffold: no automatic transformation, executable complete metamodel, or fresh UPPAAL verification result is claimed until supporting artifacts and evidence are committed.
-
-See `paper/manuscript-outline.md`, `metamodel/metamodel.md`, `semantics/timed-automata-mapping.md`, `case-study/recovery-scenario.md`, and `docs/implementation-status.md`.
